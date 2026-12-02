@@ -4,7 +4,7 @@ A zero-dependency Perpetual Futures Orderbook, Funding-Rate Arbitrage, Cross-Mar
 
 Built for the **dreamDEX Perps Builder Bounty** on DoraHacks (`$3,000`, Somnia Tokyo testnet).
 
-Live demo: https://aariv.me/perps-risk-sim/
+Live demo: https://aariv.xyz/perps-risk-sim/
 
 ## What is inside
 
