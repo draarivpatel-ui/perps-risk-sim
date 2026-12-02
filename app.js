@@ -13,7 +13,8 @@
   // Read a numeric input defensively: fall back when blank or non-finite and
   // clamp into [lo, hi] so hand-typed values cannot poison the math.
   function numIn(id, fallback, lo, hi) {
-    const v = Number($(id).value);
+    const raw = $(id).value;
+    const v = String(raw).trim() === '' ? NaN : Number(raw);
     const n = Number.isFinite(v) ? v : fallback;
     return Math.min(hi, Math.max(lo, n));
   }

@@ -135,3 +135,21 @@ test('COMPLIANCE 12: cascade leverage UI stays inside the core engine boundary',
   assert.match(html, /id="casc-lev" value="10" min="1" max="10"/);
   assert.match(app, /numIn\('casc-lev', 10, 1, 10\)/);
 });
+
+test('COMPLIANCE 13: numeric UI inputs fall back when blank and clamp bad values', () => {
+  const app = read('app.js');
+  const m = app.match(/function numIn\(id, fallback, lo, hi\) \{[\s\S]*?\n {2}\}/);
+  assert.ok(m, 'numIn reader found');
+  const make = new Function('$', m[0] + '; return numIn;');
+  const inputs = {
+    blank: { value: '' },
+    spaces: { value: '   ' },
+    bad: { value: 'not-a-number' },
+    high: { value: '250' }
+  };
+  const numIn = make(id => inputs[id]);
+  assert.equal(numIn('blank', 42, 0, 100), 42);
+  assert.equal(numIn('spaces', 42, 0, 100), 42);
+  assert.equal(numIn('bad', 42, 0, 100), 42);
+  assert.equal(numIn('high', 42, 0, 100), 100);
+});
